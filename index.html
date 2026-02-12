@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mine. 💋</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #0a000a, #000000);
+      font-family: 'Georgia', serif;
+      overflow: hidden;
+      color: white;
+      text-align: center;
+    }
+
+    .overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 0, 80, 0.05);
+      backdrop-filter: blur(8px);
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      margin-top: 120px;
+      width: 90%;
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 30px;
+      border-radius: 25px;
+      background: rgba(255, 0, 90, 0.08);
+      box-shadow: 0 0 60px rgba(255, 0, 120, 0.4);
+      transition: 1s;
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 7vw;
+      letter-spacing: 2px;
+      margin-bottom: 4vw;
+      color: #ff0055;
+      text-shadow: 0 0 20px #ff0055;
+    }
+
+    #message {
+      font-size: 4vw;
+      line-height: 1.6;
+      color: #f2f2f2;
+      min-height: 20vw;
+      opacity: 0;
+      transform: translateY(-20px);
+      transition: opacity 1.5s ease, transform 1.5s ease;
+      text-align: justify;
+    }
+
+    .showMessage {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    button {
+      padding: 3vw 6vw;
+      font-size: 4vw;
+      margin: 3vw;
+      border-radius: 10vw;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+      z-index: 3;
+    }
+
+    #yesBtn {
+      background: linear-gradient(45deg, #ff004f, #ff1a75);
+      border: none;
+      color: white;
+      box-shadow: 0 0 25px #ff004f;
+      animation: pulse 1.5s infinite;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.2);
+      box-shadow: 0 0 50px #ff004f;
+    }
+
+    #noBtn {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      position: absolute;
+      transition: 0.3s;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .particle {
+      position: absolute;
+      font-size: 5vw;
+      animation: float 8s linear infinite;
+      opacity: 0.7;
+      z-index: 0;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(100vh); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .confetti {
+      position: absolute;
+      width: 1.5vw;
+      height: 1.5vw;
+      background: #ff004f;
+      top: 0;
+      animation: confettiFall 3s linear forwards;
+      z-index: 4;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); }
+      100% { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="container">
+  <h1>Will you be my Valentine? 💋</h1>
+  <div id="message"></div>
+
+  <button id="yesBtn" onclick="sayYes()">Yes. I’m Yours. 💘</button>
+  <button id="noBtn" onmouseover="moveNo()">No 😏</button>
+</div>
+
+<audio autoplay loop>
+  <source src="https://www2.cs.uic.edu/~i101/SoundFiles/heartbeat.wav" type="audio/wav">
+</audio>
+
+<script>
+  // Typewriter paragraph
+  const text = "Heyyy love, happy Valentine’s Day! This is just for you, babyy. I did a little coding for this — which I honestly don’t know much about — but I still wanted to do something special for my special person. I love you so much, babyy, and I just wanted to let you know that you are very special, incredibly handsome, super cute, and absolutely perfect. You are literally my everything. So, since you chose to be my Valentine, I’m so glad — it feels like I’m proposing to you all over again, and it feels amazing. So yes… I love you a lot! 💖";
+
+  let index = 0;
+  function typeWriter() {
+    if (index < text.length) {
+      document.getElementById("message").innerHTML += text.charAt(index);
+      index++;
+      setTimeout(typeWriter, 40);
+    }
+  }
+  typeWriter();
+
+  // Show message when page loads (fade in)
+  setTimeout(() => {
+    document.getElementById("message").classList.add("showMessage");
+  }, 800);
+
+  // Yes button action
+  function sayYes() {
+    // Confetti
+    for(let i=0; i<50; i++) createConfetti();
+
+    document.body.innerHTML = `
+      <div style="margin-top:40vw; text-align:center; animation: fadeIn 2s;">
+        <h1 style="font-size:12vw; color:#ff004f; text-shadow:0 0 40px #ff004f;">
+          Good.
+        </h1>
+        <p style="font-size:5vw;">You were never escaping me anyway.</p>
+        <p style="font-size:4.5vw;">Forever starts now. 💋</p>
+      </div>
+    `;
+  }
+
+  // No button running away
+  function moveNo() {
+    const btn = document.getElementById("noBtn");
+    let x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    let y = Math.random() * (window.innerHeight - btn.offsetHeight);
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+  }
+
+  // Floating heart particles
+  function createParticle() {
+    const p = document.createElement("div");
+    p.className = "particle";
+    p.innerHTML = "🖤";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.fontSize = (3 + Math.random() * 3) + "vw";
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 8000);
+  }
+  setInterval(createParticle, 400);
+
+  // Confetti for Yes button
+  function createConfetti() {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = ["#ff004f","#ff1a75","#ff80ab","#ff3399"][Math.floor(Math.random()*4)];
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+
+</script>
+
+</body>
+</html>
